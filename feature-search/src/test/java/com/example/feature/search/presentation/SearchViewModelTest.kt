@@ -1,14 +1,18 @@
 package com.example.feature.search.presentation
 
+import com.example.feature.search.MainDispatcherRule
 import com.example.feature.movies.domain.model.Movie
 import com.example.feature.movies.domain.usecase.SearchMoviesUseCase
 import io.mockk.coEvery
 import io.mockk.mockk
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Rule
 import org.junit.Test
 
 class SearchViewModelTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
 
     private val searchMoviesUseCase = mockk<SearchMoviesUseCase>()
 
@@ -25,7 +29,7 @@ class SearchViewModelTest {
     }
 
     @Test
-    fun searchPopulatesMovies() = runBlocking {
+    fun searchPopulatesMovies() = runTest {
         // Arrange
         val mockMovie = Movie(1, "Found Movie", "/test.jpg", 7.5, "Desc")
         coEvery { searchMoviesUseCase("query", 1) } returns listOf(mockMovie)
@@ -33,7 +37,6 @@ class SearchViewModelTest {
 
         // Act
         viewModel.search("query")
-        Thread.sleep(100) // Wait for coroutine
 
         // Assert
         assertEquals(1, viewModel.uiState.value.movies.size)

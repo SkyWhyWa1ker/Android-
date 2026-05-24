@@ -1,8 +1,9 @@
 package com.example.feature.movies.data.repository
 
 import com.example.core.database.dao.FavoriteMovieDao
-import com.example.core.database.entity.FavoriteMovieEntity
 import com.example.core.network.api.MovieService
+import com.example.feature.movies.data.mapper.toDomain
+import com.example.feature.movies.data.mapper.toEntity
 import com.example.feature.movies.domain.model.Movie
 import com.example.feature.movies.domain.model.MovieDetail
 import com.example.feature.movies.domain.repository.MovieRepository

@@ -1,6 +1,7 @@
 package com.example.feature.movies.domain.usecase
 
 import com.example.feature.movies.domain.model.Movie
+import com.example.feature.movies.domain.model.MovieDetail
 import com.example.feature.movies.domain.repository.MovieRepository
 import javax.inject.Inject
 
@@ -23,8 +24,8 @@ class SearchMoviesUseCase @Inject constructor(
 class GetMovieDetailsUseCase @Inject constructor(
     private val repository: MovieRepository
 ) {
-    suspend operator fun invoke(movieId: Int) {
-        repository.getMovieDetails(movieId)
+    suspend operator fun invoke(movieId: Int): MovieDetail {
+        return repository.getMovieDetails(movieId)
     }
 }
 

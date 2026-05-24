@@ -1,24 +1,27 @@
 package com.example.feature.movies.presentation
 
-import androidx.lifecycle.SavedStateHandle
+import com.example.feature.movies.MainDispatcherRule
 import com.example.feature.movies.domain.model.Movie
 import com.example.feature.movies.domain.usecase.AddFavoriteUseCase
 import com.example.feature.movies.domain.usecase.GetPopularMoviesUseCase
 import com.example.feature.movies.domain.usecase.RemoveFavoriteUseCase
 import io.mockk.coEvery
 import io.mockk.mockk
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Rule
 import org.junit.Test
 
 class MovieListViewModelTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
 
     private val getPopularMoviesUseCase = mockk<GetPopularMoviesUseCase>()
     private val addFavoriteUseCase = mockk<AddFavoriteUseCase>(relaxed = true)
     private val removeFavoriteUseCase = mockk<RemoveFavoriteUseCase>(relaxed = true)
 
     @Test
-    fun initialStateLoadingPopularMovies() = runBlocking {
+    fun initialStateLoadingPopularMovies() = runTest {
         // Arrange
         val mockMovie = Movie(1, "Movie", "/test.jpg", 8.0, "Desc")
         coEvery { getPopularMoviesUseCase(1) } returns listOf(mockMovie)
@@ -35,7 +38,7 @@ class MovieListViewModelTest {
     }
 
     @Test
-    fun toggleFavoriteAddsFavorite() = runBlocking {
+    fun toggleFavoriteAddsFavorite() = runTest {
         // Arrange
         coEvery { getPopularMoviesUseCase(1) } returns emptyList()
         val viewModel = MovieListViewModel(

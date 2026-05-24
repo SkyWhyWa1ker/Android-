@@ -42,8 +42,11 @@ class MovieDetailViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             try {
-                getMovieDetailsUseCase(movieId)
-                _uiState.value = _uiState.value.copy(isLoading = false)
+                val movieDetail = getMovieDetailsUseCase(movieId)
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    movieDetail = movieDetail
+                )
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
