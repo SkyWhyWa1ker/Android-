@@ -24,3 +24,9 @@ dependencyResolutionManagement {
 
 rootProject.name = "My Application"
 include(":app")
+include(":feature-movies")
+include(":feature-search")
+include(":feature-favorites")
+include(":core-network")
+include(":core-database")
+include(":core-common")
